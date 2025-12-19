@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://res.cloudinary.com/dple14nsw/image/upload/v1766143276/hacotech/gallery/fseqhv0gvmzhtexqlynt.jpg",
+    "publicId": "hacotech/gallery/fseqhv0gvmzhtexqlynt",
+    "createdAt": "2025-12-19T11:21:13.649Z",
+    "bytes": 181720,
+    "format": "jpg",
+    "width": 1280,
+    "height": 960,
+    "originalFilename": "underduct.jpg"
+  },
+  {
+    "url": "https://res.cloudinary.com/dple14nsw/image/upload/v1766142979/hacotech/gallery/mvrgv0jeis00xtvhgeff.jpg",
+    "publicId": "hacotech/gallery/mvrgv0jeis00xtvhgeff",
+    "createdAt": "2025-12-19T11:16:17.411Z",
+    "bytes": 311018,
+    "format": "jpg",
+    "width": 1280,
+    "height": 960,
+    "originalFilename": "underduct1.jpg"
+  }
+]
