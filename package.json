@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:api": "node api/[[...slug]].js",
+    "dev:api": "node api/[...slug].js",
     "build": "vite build",
     "preview": "vite preview"
   },
