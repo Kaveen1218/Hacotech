@@ -2,6 +2,7 @@
 
 import { Footer } from "../components/sections/footer"
 import { useEffect, useMemo, useState } from "react"
+import { API_BASE } from "../config/api.js"
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState("All")
@@ -86,7 +87,7 @@ export default function GalleryPage() {
   useEffect(() => {
     let mounted = true
 
-    fetch("/api/gallery")
+    fetch(`${API_BASE}/api/gallery`)
       .then((r) => r.json())
       .then((json) => {
         if (!mounted) return

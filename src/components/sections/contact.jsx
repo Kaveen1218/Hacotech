@@ -3,6 +3,7 @@
 import { CalendarIcon, Mail, MapPin, Phone, X } from "lucide-react"
 import { parseDate } from "chrono-node"
 import { useEffect, useMemo, useState } from "react"
+import { API_BASE } from "../../config/api.js"
 import { Calendar } from "../ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
@@ -78,7 +79,7 @@ function ContactUsForm({ onSubmitted } = {}) {
     setSubmitting(true)
 
     try {
-      const resp = await fetch("http://localhost:5050/api/forms/contact", {
+      const resp = await fetch(`${API_BASE}/api/forms/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
@@ -271,7 +272,7 @@ function ConsultationForm({ onSubmitted } = {}) {
     setSubmitting(true)
 
     try {
-      const resp = await fetch("http://localhost:5050/api/forms/consultation", {
+      const resp = await fetch(`${API_BASE}/api/forms/consultation`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
@@ -504,7 +505,7 @@ function QuoteForm({ onSubmitted } = {}) {
     setSubmitting(true)
 
     try {
-      const resp = await fetch("http://localhost:5050/api/forms/quote", {
+      const resp = await fetch(`${API_BASE}/api/forms/quote`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

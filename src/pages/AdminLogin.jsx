@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import { API_BASE } from "../config/api.js"
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("")
@@ -9,7 +10,7 @@ export default function AdminLogin() {
   const canSubmit = useMemo(() => email.trim() && password.trim(), [email, password])
 
   useEffect(() => {
-    fetch("/api/admin/me", { credentials: "include" })
+    fetch(`${API_BASE}/api/admin/me`, { credentials: "include" })
       .then((r) => r.json())
       .then((j) => {
         if (j?.ok) window.location.hash = "#/admin/dashboard"
@@ -22,7 +23,7 @@ export default function AdminLogin() {
     setError("")
 
     try {
-      const res = await fetch("/api/admin/login", {
+      const res = await fetch(`${API_BASE}/api/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

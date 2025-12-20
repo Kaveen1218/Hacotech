@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
+import { API_BASE } from "../config/api.js"
 
 export default function AdminDashboard() {
   const [file, setFile] = useState(null)
@@ -13,7 +14,7 @@ export default function AdminDashboard() {
   const canUpload = useMemo(() => status !== "uploading" && Boolean(file), [status, file])
 
   useEffect(() => {
-    fetch("/api/admin/me", { credentials: "include" })
+    fetch(`${API_BASE}/api/admin/me`, { credentials: "include" })
       .then((r) => r.json())
       .then((j) => {
         if (!j?.ok) window.location.hash = "#/admin/login"
@@ -25,7 +26,7 @@ export default function AdminDashboard() {
 
   const refreshGallery = async () => {
     try {
-      const res = await fetch("/api/gallery", { credentials: "include" })
+      const res = await fetch(`${API_BASE}/api/gallery`, { credentials: "include" })
       const json = await res.json()
       if (!json?.ok) return
 
@@ -61,7 +62,7 @@ export default function AdminDashboard() {
 
   const logout = async () => {
     try {
-      await fetch("/api/admin/logout", { method: "POST", credentials: "include" })
+      await fetch(`${API_BASE}/api/admin/logout`, { method: "POST", credentials: "include" })
     } catch {
       // ignore
     }
@@ -121,7 +122,7 @@ export default function AdminDashboard() {
     const xhr = new XMLHttpRequest()
     uploadXhrRef.current = xhr
 
-    xhr.open("POST", "/api/admin/gallery/upload")
+    xhr.open("POST", `${API_BASE}/api/admin/gallery/upload`)
     xhr.withCredentials = true
 
     xhr.upload.onprogress = (evt) => {
