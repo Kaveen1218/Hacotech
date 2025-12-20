@@ -25,6 +25,7 @@ cloudinary.config({
 })
 
 const app = express()
+const router = express.Router()
 
 const PORT = Number(process.env.PORT || 5050)
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:1218"
@@ -268,7 +269,7 @@ function buildEmailHtml({ heading, fields, receivedAt, ip }) {
   `.trim()
 }
 
-app.post("/api/admin/login", async (req, res) => {
+router.post("/admin/login", async (req, res) => {
   try {
     const { email, password, rememberMe } = req.body || {}
 
@@ -290,16 +291,16 @@ app.post("/api/admin/login", async (req, res) => {
   }
 })
 
-app.post("/api/admin/logout", (req, res) => {
+router.post("/admin/logout", (req, res) => {
   res.clearCookie("admin_token", { path: "/" })
   return res.json({ ok: true })
 })
 
-app.get("/api/admin/me", requireAdminAuth, (req, res) => {
+router.get("/admin/me", requireAdminAuth, (req, res) => {
   return res.json({ ok: true, data: { email: req.admin?.email } })
 })
 
-app.post("/api/admin/gallery/upload", requireAdminAuth, upload.single("file"), async (req, res) => {
+router.post("/admin/gallery/upload", requireAdminAuth, upload.single("file"), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ ok: false, error: { code: "VALIDATION", message: "File is required." } })
@@ -346,7 +347,7 @@ app.post("/api/admin/gallery/upload", requireAdminAuth, upload.single("file"), a
   }
 })
 
-app.post("/api/forms/quote", async (req, res) => {
+router.post("/forms/quote", async (req, res) => {
   try {
     const receivedAtIso = new Date().toISOString()
     const ip = getRequestIp(req)
@@ -395,7 +396,7 @@ app.post("/api/forms/quote", async (req, res) => {
   }
 })
 
-app.post("/api/forms/consultation", async (req, res) => {
+router.post("/forms/consultation", async (req, res) => {
   try {
     const receivedAtIso = new Date().toISOString()
     const ip = getRequestIp(req)
@@ -453,7 +454,7 @@ app.post("/api/forms/consultation", async (req, res) => {
   }
 })
 
-app.post("/api/forms/contact", async (req, res) => {
+router.post("/forms/contact", async (req, res) => {
   try {
     const receivedAtIso = new Date().toISOString()
     const ip = getRequestIp(req)
@@ -500,7 +501,7 @@ app.post("/api/forms/contact", async (req, res) => {
   }
 })
 
-app.get("/api/gallery", async (req, res) => {
+router.get("/gallery", async (req, res) => {
   try {
     const local = await listLocalGalleryImages()
     const cloud = await listCloudUploads()
@@ -515,6 +516,9 @@ app.get("/api/gallery", async (req, res) => {
     return res.status(500).json({ ok: false, error: { code: "SERVER", message: "Failed to load gallery." } })
   }
 })
+
+app.use("/api", router)
+app.use("/", router)
 
 app.use((err, req, res, next) => {
   if (!err) return next()
