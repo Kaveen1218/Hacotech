@@ -7,10 +7,10 @@ import nodemailer from "nodemailer"
 import path from "path"
 import { fileURLToPath } from "url"
 
-import { cloudinary } from "./lib/cloudinary.js"
-import { requireAdminAuth, signAdminToken, verifyAdminPassword } from "./middleware/adminAuth.js"
-import { addCloudUpload, listCloudUploads } from "./lib/uploadsStore.js"
-import { listLocalGalleryImages } from "./lib/localGallery.js"
+import { cloudinary } from "../lib/cloudinary.js"
+import { requireAdminAuth, signAdminToken, verifyAdminPassword } from "../middleware/adminAuth.js"
+import { addCloudUpload, listCloudUploads } from "../lib/uploadsStore.js"
+import { listLocalGalleryImages } from "../lib/localGallery.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
