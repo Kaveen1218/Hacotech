@@ -6,7 +6,7 @@
     }
   },
   "routes": [
-    { "src": "/api/(.*)", "dest": "server/api/[[...slug]].js" },
+    { "src": "^/api/.*$", "dest": "server/api/[[...slug]].js" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
