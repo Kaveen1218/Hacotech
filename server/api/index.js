@@ -531,4 +531,12 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ ok: false, error: { code: "SERVER", message: "Server error." } })
 })
 
+// Export for Vercel serverless
 export const handler = serverless(app);
+
+// For local development
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`API server listening on http://localhost:${PORT}`)
+  })
+}
