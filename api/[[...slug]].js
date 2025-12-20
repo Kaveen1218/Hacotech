@@ -6,16 +6,16 @@ import multer from "multer"
 import nodemailer from "nodemailer"
 import path from "path"
 import { fileURLToPath } from "url"
-import serverless from "serverless-http";
-import { cloudinary } from "../lib/cloudinary.js"
-import { requireAdminAuth, signAdminToken, verifyAdminPassword } from "../middleware/adminAuth.js"
-import { addCloudUpload, listCloudUploads } from "../lib/uploadsStore.js"
-import { listLocalGalleryImages } from "../lib/localGallery.js"
+import { cloudinary } from "../server/lib/cloudinary.js"
+import { requireAdminAuth, signAdminToken, verifyAdminPassword } from "../server/middleware/adminAuth.js"
+import { addCloudUpload, listCloudUploads } from "../server/lib/uploadsStore.js"
+import { listLocalGalleryImages } from "../server/lib/localGallery.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-dotenv.config({ path: path.resolve(__dirname, "..", ".env") })
+dotenv.config({ path: path.resolve(process.cwd(), ".env") })
+dotenv.config({ path: path.resolve(process.cwd(), "server", ".env") })
 dotenv.config({ path: path.resolve(__dirname, ".env") })
 
 cloudinary.config({
@@ -256,7 +256,7 @@ function buildEmailHtml({ heading, fields, receivedAt, ip }) {
               <tr>
                 <td style="padding:16px 6px 0 6px">
                   <div style="font-family:Arial,Helvetica,sans-serif;color:#9ca3af;font-size:12px">
-                    © ${new Date().getFullYear()} HACOTECH PROOFING
+                    ${new Date().getFullYear()} HACOTECH PROOFING
                   </div>
                 </td>
               </tr>
@@ -531,11 +531,10 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ ok: false, error: { code: "SERVER", message: "Server error." } })
 })
 
-// Export for Vercel serverless
-export const handler = serverless(app);
+export default app
 
 // For local development
-if (process.env.NODE_ENV !== 'production') {
+if (process.env.NODE_ENV !== "production") {
   app.listen(PORT, () => {
     console.log(`API server listening on http://localhost:${PORT}`)
   })

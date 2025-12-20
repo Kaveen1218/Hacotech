@@ -41,9 +41,11 @@ function App() {
       <Home />
     )
 
+  const showNavbar = !route.startsWith("/admin/")
+
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
+      {showNavbar && <Navbar />}
       {page}
     </div>
   )

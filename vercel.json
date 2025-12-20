@@ -1,12 +1,22 @@
 {
   "version": 2,
-  "functions": {
-    "server/api/[[...slug]].js": {
-      "runtime": "nodejs18.x"
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
     }
-  },
-  "routes": [
-    { "src": "^/api/.*$", "dest": "server/api/[[...slug]].js" },
-    { "src": "/(.*)", "dest": "/index.html" }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/[[...slug]].js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

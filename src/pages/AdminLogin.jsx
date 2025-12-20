@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react"
+import { Eye, EyeOff } from "lucide-react"
 import { API_BASE } from "../config/api.js"
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(true)
   const [error, setError] = useState("")
 
@@ -61,16 +63,7 @@ export default function AdminLogin() {
                 Sign in to manage your website gallery.
               </p>
 
-              <div className="mt-10 grid grid-cols-2 gap-4 max-w-md">
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <div className="text-white/70 text-sm">Theme</div>
-                  <div className="mt-1 text-white font-medium">Deep blue + gold</div>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <div className="text-white/70 text-sm">Status</div>
-                  <div className="mt-1 text-white font-medium">Frontend ready</div>
-                </div>
-              </div>
+              
             </div>
           </div>
 
@@ -111,14 +104,25 @@ export default function AdminLogin() {
 
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-white/90">Password</label>
-                    <input
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      type="password"
-                      required
-                      placeholder="Enter password"
-                      className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#c17a5c]/60"
-                    />
+                    <div className="relative">
+                      <input
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        type={showPassword ? "text" : "password"}
+                        required
+                        placeholder="Enter password"
+                        className="w-full px-4 pr-12 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#c17a5c]/60"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((v) => !v)}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        title={showPassword ? "Hide password" : "Show password"}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                      >
+                        {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="flex items-center justify-between gap-4">

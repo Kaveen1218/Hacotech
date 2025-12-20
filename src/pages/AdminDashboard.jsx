@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { API_BASE } from "../config/api.js"
+import { LogOut } from "lucide-react"
 
 export default function AdminDashboard() {
   const [file, setFile] = useState(null)
@@ -180,23 +181,14 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <nav className="hidden md:flex items-center gap-2 ml-auto">
-            <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/75 text-sm">Upload Gallery Images</span>
-            <button
-              type="button"
-              onClick={logout}
-              className="ml-2 px-5 py-2 rounded-full bg-white text-[#1a2332] hover:bg-[#c17a5c] hover:text-white transition-all text-sm font-semibold"
-            >
-              Logout
-            </button>
-          </nav>
-
           <button
             type="button"
             onClick={logout}
-            className="md:hidden ml-auto px-4 py-2 rounded-full bg-white text-[#1a2332] hover:bg-[#c17a5c] hover:text-white transition-all text-sm font-semibold"
+            aria-label="Logout"
+            title="Logout"
+            className="ml-auto inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white text-[#1a2332] hover:bg-[#c17a5c] hover:text-white transition-all"
           >
-            Logout
+            <LogOut className="w-5 h-5" />
           </button>
         </div>
       </header>
