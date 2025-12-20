@@ -6,7 +6,7 @@ import multer from "multer"
 import nodemailer from "nodemailer"
 import path from "path"
 import { fileURLToPath } from "url"
-
+import serverless from "serverless-http";
 import { cloudinary } from "../lib/cloudinary.js"
 import { requireAdminAuth, signAdminToken, verifyAdminPassword } from "../middleware/adminAuth.js"
 import { addCloudUpload, listCloudUploads } from "../lib/uploadsStore.js"
@@ -531,6 +531,4 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ ok: false, error: { code: "SERVER", message: "Server error." } })
 })
 
-app.listen(PORT, () => {
-  console.log(`API server listening on http://localhost:${PORT}`)
-})
+export const handler = serverless(app);
